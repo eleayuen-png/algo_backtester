@@ -1,0 +1,23 @@
+🔒 Security (CRITICAL)
+.env
+🐍 Python Caches
+pycache/*.py[cod]*$py.class
+📦 Virtual Environments
+venv/env/
+💻 IDEs and OS Files
+.vscode/.idea/.DS_Store
+🗄️ Local State & Logs (防止頻繁上傳變動的資料)
+*.loglive_trader_log.txtlive_crypto_trader_log.txtcross_sectional_log.txtstat_arb_debug.txt
+cvd_live_state.jsonmacro_state.jsoncross_sectional_memory.jsoncross_sectional_targets.csv
+portfolio_ff_metrics.jsonportfolio_ff_metrics_crypto.json
+portfolio_ff_returns.csvportfolio_ff_returns_crypto.csv
+忽略動態生成的 Optimization CSVs (保留資料夾結構即可)
+Optimization Result/Master_.csv Optimization Result Crypto/Master_.csv
+忽略動態生成的 State Picklesstates/.pkl
+states_crypto/.pkl
+🧪 Testing
+.pytest_cache/
+Database Local Bind Mount
+pgdata/
+Automated SQL Backups
+backups/

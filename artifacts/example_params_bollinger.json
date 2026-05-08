@@ -1,0 +1,5 @@
+{
+  "comment": "Example best parameters exported from Bayesian Optimization for BollingerBands strategy",
+  "bollinger_period": 12,
+  "bollinger_std_dev": 2.2
+}

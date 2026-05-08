@@ -1,0 +1,11 @@
+# Major Layer 1s
+BTC/USD
+ETH/USD
+SOL/USD
+# High-Liquidity Altcoins
+LINK/USD
+LTC/USD
+BCH/USD
+AVAX/USD
+DOGE/USD
+UNI/USD

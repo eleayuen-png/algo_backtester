@@ -1,0 +1,31 @@
+🔒 Security (CRITICAL)
+
+.env
+
+🐍 Python Caches
+
+pycache/
+*.py[cod]
+*$py.class
+
+📦 Virtual Environments
+
+venv/
+env/
+
+📂 Git History
+
+.git/
+.gitignore
+
+💻 OS Files
+
+.DS_Store
+
+🧪 Testing
+
+.pytest_cache/
+
+忽略不需要打包進去的大型日誌檔
+
+*.log

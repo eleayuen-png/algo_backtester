@@ -1,0 +1,6 @@
+{
+  "comment": "Example best parameters exported from Bayesian Optimization for Momentum strategy",
+  "momentum_period": 20,
+  "entry_threshold": 0.85,
+  "exit_threshold": 0.15
+}

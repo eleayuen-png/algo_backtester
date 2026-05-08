@@ -1,0 +1,579 @@
+# Information Technology
+AAPL
+MSFT
+NVDA
+AVGO
+ORCL
+CRM
+AMD
+ADBE
+QCOM
+TXN
+CSCO
+INTU
+IBM
+AMAT
+NOW
+LRCX
+PANW
+MU
+KLAC
+ADI
+SNPS
+CDNS
+NXPI
+ROP
+TEL
+HPQ
+MCHP
+GLW
+TYL
+ON
+NTAP
+FICO
+PTC
+CDW
+STX
+WDC
+TRMB
+ANSS
+VRSN
+IT
+AKAM
+JNPR
+FFIV
+SWKS
+QRVO
+MPWR
+SMCI
+PLTR
+DELL
+CRWD
+GDDY
+FTNT
+EPAM
+GEN
+HPE
+CTSH
+GPN
+FI
+JKHY
+BR
+PAYX
+ANET
+ENPH
+FSLR
+TER
+APH
+
+# Financials
+JPM
+V
+MA
+BAC
+WFC
+BRK.B
+SPGI
+GS
+MS
+AXP
+C
+SCHW
+BLK
+CB
+MMC
+PGR
+CME
+AIG
+AFL
+TRV
+COF
+BK
+MET
+PRU
+ALL
+AMP
+DFS
+TFC
+STT
+HIG
+FITB
+MTB
+SYF
+RF
+CFG
+HBAN
+KEY
+NTRS
+CINF
+CMA
+ZION
+BEN
+IVZ
+FDS
+MCO
+MSCI
+NDAQ
+CBOE
+ICE
+MKTX
+BRO
+AJG
+GL
+L
+RE
+EG
+WTW
+BX
+KKR
+APO
+AON
+RJF
+PFG
+CGBD
+FNB
+MTG
+RGA
+SF
+
+# Health Care
+LLY
+UNH
+JNJ
+MRK
+ABBV
+TMO
+DHR
+ABT
+AMGN
+PFE
+ISRG
+SYK
+BDX
+BSX
+MDT
+VRTX
+REGN
+ZTS
+COR
+ELV
+CI
+HUM
+CNC
+MOH
+CVS
+WBA
+MCK
+CAH
+HCA
+UHS
+DVA
+BIIB
+GILD
+BMY
+ILMN
+IDXX
+ALGN
+RMD
+XRAY
+HOLX
+TFX
+BAX
+EW
+STE
+WAT
+MTD
+A
+RVTY
+BIO
+TECH
+CRL
+CTLT
+COO
+PODD
+DXCM
+INCY
+VTRS
+ZBH
+MRNA
+IQV
+LH
+DGX
+ UHS
+
+# Consumer Discretionary
+AMZN
+TSLA
+HD
+MCD
+LOW
+SBUX
+NKE
+BKNG
+TJX
+CMG
+ORLY
+AZO
+MAR
+HLT
+RCL
+CCL
+NCLH
+EXPE
+ABNB
+EBAY
+ETSY
+GRMN
+HAS
+MAT
+POOL
+YUM
+DRI
+DPZ
+ROST
+BBY
+TSCO
+ULTA
+KMX
+AAP
+F
+GM
+APTV
+BWA
+LKQ
+DHI
+LEN
+PHM
+NVR
+WHR
+MGM
+CZR
+WYNN
+PENN
+LVS
+BURL
+UAA
+VFC
+
+# Industrials
+GE
+CAT
+RTX
+HON
+BA
+UNP
+UPS
+FDX
+CSX
+NSC
+DE
+ETN
+EMR
+PH
+ITW
+ROK
+AME
+CMI
+PNR
+GWW
+URI
+FAST
+CPRT
+ODFL
+JBHT
+CHRW
+EXPD
+DAL
+UAL
+AAL
+LUV
+ALK
+GD
+LMT
+NOC
+HWM
+TDG
+TXT
+WM
+RSG
+SRCL
+ROL
+CTAS
+EFX
+VSK
+BLDR
+PWR
+JCI
+TT
+CARR
+MMM
+AOS
+ALLE
+MAS
+FLS
+FLR
+JEC
+CNHI
+PCAR
+IR
+FBHS
+ARNC
+GEV
+
+# Communication Services
+GOOGL
+GOOG
+META
+NFLX
+DIS
+CMCSA
+CHTR
+TMUS
+VZ
+T
+EA
+TTWO
+LYV
+WBD
+FOXA
+FOX
+NWSA
+NWS
+OMC
+IPG
+MTCH
+PARA
+
+# Consumer Staples
+WMT
+PG
+KO
+PEP
+COST
+PM
+MO
+MDLZ
+TGT
+DG
+DLTR
+KR
+SYY
+ADM
+BG
+CHD
+CL
+CLX
+KMB
+EL
+SJM
+K
+GIS
+CAG
+CPB
+HSY
+MKC
+TAP
+STZ
+BF.B
+MNST
+HRL
+KVUE
+
+# Energy
+XOM
+CVX
+COP
+EOG
+SLB
+MPC
+PSX
+VLO
+OXY
+HES
+HAL
+BKR
+DVN
+FANG
+MRO
+TRGP
+WMB
+KMI
+OKE
+EQT
+CTRA
+APA
+
+# Utilities
+NEE
+DUK
+SO
+SRE
+AEP
+D
+EXC
+XEL
+PCG
+PEG
+ED
+WEC
+AWK
+ETR
+CMS
+LNT
+NI
+EVRG
+ATO
+CNP
+PNW
+ES
+AES
+NRG
+VST
+AEE
+CEG
+FE
+PNW
+
+# Real Estate
+PLD
+AMT
+EQIX
+CCI
+PSA
+O
+SPG
+WELL
+VTR
+DLR
+SBAC
+ARE
+AVB
+EQR
+INVH
+AMH
+CPT
+MAA
+ESS
+UDR
+BXP
+KRC
+HIW
+REG
+FRT
+KIM
+NNN
+VNO
+PEAK
+HST
+CBRE
+
+# Materials
+LIN
+SHW
+APD
+ECL
+NEM
+FCX
+NUE
+STLD
+CTVA
+DOW
+DD
+CE
+EMN
+HUN
+LYB
+PPG
+ALB
+FMC
+MOS
+CF
+VMC
+MLM
+AMCR
+PKG
+IP
+WRK
+BALL
+SEE
+AVY
+
+# MAJOR MARKET INDEX ETFs
+SPY    # S&P 500
+IVV    # S&P 500 (iShares)
+VOO    # S&P 500 (Vanguard)
+QQQ    # Nasdaq 100
+DIA    # Dow Jones Industrial Average
+IWM    # Russell 2000 (Small Cap)
+VTI    # Vanguard Total Stock Market
+VT     # Vanguard Total World Stock
+
+# SECTOR ETFs (SPDRs)
+XLK    # Technology
+XLV    # Health Care
+XLF    # Financials
+XLY    # Consumer Discretionary
+XLC    # Communication Services
+XLI    # Industrials
+XLP    # Consumer Staples
+XLE    # Energy
+XLU    # Utilities
+XLRE   # Real Estate
+XLB    # Materials
+
+# FIXED INCOME / BOND ETFs
+AGG    # Core US Aggregate Bond
+BND    # Total Bond Market
+TLT    # 20+ Year Treasury Bond
+IEF    # 7-10 Year Treasury Bond
+SHY    # 1-3 Year Treasury Bond
+LQD    # Investment Grade Corporate Bond
+HYG    # High Yield (Junk) Corporate Bond
+JNK    # High Yield Bond
+TIP    # Treasury Inflation-Protected Securities
+MBB    # Mortgage-Backed Securities
+
+# FACTOR & SMART BETA ETFs
+MTUM   # US Momentum Factor
+VLUE   # US Value Factor
+QUAL   # US Quality Factor
+USMV   # US Minimum Volatility
+SIZE   # US Size Factor
+VIG    # Dividend Appreciation
+VYM    # High Dividend Yield
+SDY    # S&P Dividend Aristocrats
+
+# COMMODITY & ALTERNATIVE ETFs
+GLD    # Gold
+SLV    # Silver
+IAU    # Gold (iShares)
+USO    # US Oil Fund
+UNG    # Natural Gas
+PDBC   # Broad Commodity Strategy
+DBA    # Agriculture
+URNM   # Uranium Miners
+
+# INTERNATIONAL / EMERGING MARKETS ETFs
+EFA    # Developed Markets (ex-US & Canada)
+VEA    # Vanguard Developed Markets
+EEM    # Emerging Markets
+VWO    # Vanguard Emerging Markets
+MCHI   # MSCI China
+EWJ    # MSCI Japan
+EZU    # Eurozone
+INDA   # MSCI India
+EWZ    # MSCI Brazil
+
+# THEMATIC & INDUSTRY ETFs
+SMH    # Semiconductors
+SOXX   # Semiconductors (iShares)
+IGV    # Software
+IYT    # Transportation
+XBI    # Biotech (Equal Weight)
+IBB    # Biotech (Market Cap Weight)
+KRE    # Regional Banks
+XOP    # Oil & Gas Exploration
+OIH    # Oil Services
+ITB    # Homebuilders
+JETS   # Airlines
+ARKK   # Innovation / Disruptive Tech
