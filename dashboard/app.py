@@ -208,8 +208,16 @@ with tab3:
                 df_port['Date'] = pd.to_datetime(df_port['Date'])
                 df_port.set_index('Date', inplace=True)
                 
-                first_equity = df_port['Equity'].dropna().iloc[0]
-                df_port['Portfolio % Return'] = ((df_port['Equity'] / first_equity) - 1) * 100
+                # === BUG FIX 1: Bulletproof Zero & NaN Handling ===
+                df_port['Equity'] = pd.to_numeric(df_port['Equity'], errors='coerce')
+                df_port['Equity'] = df_port['Equity'].replace(0.0, pd.NA) # Replace 0s with NaN to prevent Infinity math
+                df_port['Equity'] = df_port['Equity'].ffill().bfill()     # Backfill the $100k deposit to Feb
+                
+                first_equity = df_port['Equity'].iloc[0]
+                if pd.notna(first_equity) and first_equity != 0:
+                    df_port['Portfolio % Return'] = ((df_port['Equity'] / first_equity) - 1) * 100
+                else:
+                    df_port['Portfolio % Return'] = 0.0
                 
                 start_date = df_port.index.min()
                 end_date = df_port.index.max()
@@ -230,20 +238,24 @@ with tab3:
                     df_spy.set_index('Date', inplace=True)
                     df_spy = df_spy[~df_spy.index.duplicated(keep='last')]
                     
-                    first_spy = df_spy[close_col].dropna().iloc[0]
+                    df_spy[close_col] = pd.to_numeric(df_spy[close_col], errors='coerce').ffill()
+                    first_spy = df_spy[close_col].iloc[0]
                     df_spy['SPY % Return'] = ((df_spy[close_col] / first_spy) - 1) * 100
                     
-                    df_merged = df_port[['Portfolio % Return']].join(df_spy[['SPY % Return']], how='left')
-                    df_merged['SPY % Return'] = df_merged['SPY % Return'].ffill().fillna(0)
+                    df_merged = df_port[['Portfolio % Return']].join(df_spy[['SPY % Return']], how='outer')
+                    df_merged = df_merged.ffill().bfill()
                 else:
                     df_merged = df_port[['Portfolio % Return']]
                     df_merged['SPY % Return'] = 0.0
 
                 fig = go.Figure()
+                # === BUG FIX 2: Added connectgaps=True so Plotly draws through missing dates ===
                 fig.add_trace(go.Scatter(x=df_merged.index, y=df_merged['Portfolio % Return'], 
-                                         mode='lines', name='Algo Portfolio', line=dict(color='#00ff9d', width=3)))
+                                         mode='lines', name='Algo Portfolio', line=dict(color='#00ff9d', width=3),
+                                         connectgaps=True)) 
                 fig.add_trace(go.Scatter(x=df_merged.index, y=df_merged['SPY % Return'], 
-                                         mode='lines', name='SPY Benchmark', line=dict(color='#a0a0a0', width=2, dash='dot')))
+                                         mode='lines', name='SPY Benchmark', line=dict(color='#a0a0a0', width=2, dash='dot'),
+                                         connectgaps=True))
                 
                 fig.update_layout(
                     plot_bgcolor='rgba(0,0,0,0)', paper_bgcolor='rgba(0,0,0,0)',
