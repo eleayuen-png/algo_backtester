@@ -1,5 +1,6 @@
 import os
 import sys
+import json
 
 # === UNIVERSAL PATH RESOLUTION ===
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +23,8 @@ import statsmodels.api as sm
 from statsmodels.tsa.stattools import coint
 from datetime import datetime, timedelta
 import time
+
+import config  # Pull keys securely like your live trader
 
 # --- NOTIFIER INITIALIZATION ---
 def get_notifier_instance():
@@ -46,34 +49,44 @@ class StatArbExecutor:
         self.trading_client = TradingClient(api_key, secret_key, paper=paper)
         self.allocation_per_pair = 2000  # Total $2000 per pair ($1k long, $1k short)
 
-    def execute_pair_trade(self, pair_str, signal):
+    def execute_pair_trade(self, pair_str, signal, price_a, price_b):
         """
-        Parses signal like 'Short MU, Long LRCX' and places orders.
+        Parses signal like 'Short MU, Long LRCX' and places orders using WHOLE SHARES.
         """
         try:
-            # Parse symbols from pair string "LRCX - MU"
             assets = pair_str.split(" - ")
             
-            # Identify which is long and which is short based on signal text
             side_a = OrderSide.BUY if "Long " + assets[0] in signal else OrderSide.SELL
             side_b = OrderSide.BUY if "Long " + assets[1] in signal else OrderSide.SELL
             
-            print(f"🚀 Executing Trade: {assets[0]} ({side_a}) & {assets[1]} ({side_b})")
+            # --- FIX: Calculate WHOLE SHARES (qty) to bypass Alpaca's ban on fractional shorting ---
+            qty_a = max(1, int((self.allocation_per_pair / 2) / price_a))
+            qty_b = max(1, int((self.allocation_per_pair / 2) / price_b))
             
-            for asset, side in zip(assets, [side_a, side_b]):
-                # Calculate quantity based on $1000 allocation per leg
+            print(f"🚀 Executing Trade: {assets[0]} ({side_a}, {qty_a} shares) & {assets[1]} ({side_b}, {qty_b} shares)")
+            
+            for asset, side, qty in zip(assets, [side_a, side_b], [qty_a, qty_b]):
                 order_data = MarketOrderRequest(
                     symbol=asset,
-                    notional=self.allocation_per_pair / 2,
+                    qty=qty,  # Using whole shares instead of notional ($)
                     side=side,
-                    time_in_force=TimeInForce.GTC
+                    time_in_force=TimeInForce.DAY  
                 )
                 self.trading_client.submit_order(order_data)
                 
-            return True
+            return True, "✅ Ordered"
+            
         except Exception as e:
-            print(f"🚨 Execution Error for {pair_str}: {e}")
-            return False
+            # Extract exact API error so Telegram tells us exactly what went wrong
+            error_text = str(e)
+            if "message" in error_text:
+                try:
+                    err_dict = json.loads(error_text.replace("'", '"'))
+                    error_text = err_dict.get("message", error_text)
+                except:
+                    pass
+            print(f"🚨 Execution Error for {pair_str}: {error_text}")
+            return False, f"❌ Failed: {error_text[:50]}" 
 
 # --- SCANNER PIPELINE ---
 class StatArbPipeline:
@@ -93,8 +106,9 @@ class StatArbPipeline:
         print(f"Fetching data for {len(self.tickers)} assets via Alpaca...")
         end_date = datetime.now() - timedelta(days=1)
         start_date = end_date - timedelta(days=252)
-        api_key = os.getenv("ALPACA_API_KEY")
-        secret_key = os.getenv("ALPACA_SECRET_KEY")
+        
+        api_key = getattr(config, 'ALPACA_API_KEY', os.getenv("ALPACA_API_KEY"))
+        secret_key = getattr(config, 'ALPACA_SECRET_KEY', os.getenv("ALPACA_SECRET_KEY"))
         
         try:
             client = StockHistoricalDataClient(api_key, secret_key)
@@ -113,7 +127,10 @@ class StatArbPipeline:
 
     def run_pipeline(self):
         data = self.fetch_data()
-        if data.empty: return []
+        
+        if data.empty: 
+            print("No data received. Aborting scan.")
+            return []
         
         returns_data = data.pct_change().dropna()
         keys = returns_data.columns
@@ -131,20 +148,22 @@ class StatArbPipeline:
                     spread = P2 - res.params[keys[i]] * P1
                     zscore = (spread.iloc[-1] - spread.mean()) / spread.std()
                     
-                    if abs(zscore) > 2.2: # Using 2.2 for higher conviction entries
+                    if abs(zscore) > 2.2: 
                         signal = f"Short {keys[j]}, Long {keys[i]}" if zscore > 0 else f"Long {keys[j]}, Short {keys[i]}"
                         results.append({
                             "pair": f"{keys[i]} - {keys[j]}",
                             "z": round(zscore, 2),
-                            "sig": signal
+                            "sig": signal,
+                            "price_a": float(P1.iloc[-1]), # Save the closing price of asset A
+                            "price_b": float(P2.iloc[-1])  # Save the closing price of asset B
                         })
             except: continue
         return sorted(results, key=lambda x: abs(x['z']), reverse=True)
 
 if __name__ == "__main__":
-    api_key = os.getenv("ALPACA_API_KEY")
-    secret_key = os.getenv("ALPACA_SECRET_KEY")
-    is_paper = os.getenv("ALPACA_PAPER", "True") == "True"
+    api_key = getattr(config, 'ALPACA_API_KEY', os.getenv("ALPACA_API_KEY"))
+    secret_key = getattr(config, 'ALPACA_SECRET_KEY', os.getenv("ALPACA_SECRET_KEY"))
+    is_paper = getattr(config, 'ALPACA_PAPER', os.getenv("ALPACA_PAPER", "True")) == "True"
 
     bot = StatArbPipeline()
     signals = bot.run_pipeline()
@@ -154,10 +173,9 @@ if __name__ == "__main__":
     header = f"<b>📊 STAT ARB REPORT & EXECUTION</b>\nMode: {'PAPER' if is_paper else 'LIVE'}\nActionable: {len(signals)}\n" + ("="*15) + "\n"
     report_body = ""
     
-    # Execute and Report on top 5 most extreme pairs only to avoid over-exposure
     for s in signals[:5]:
-        success = executor.execute_pair_trade(s['pair'], s['sig'])
-        status = "✅ Ordered" if success else "❌ Failed"
+        # --- FIX: We now pass the specific prices directly to the executor ---
+        success, status = executor.execute_pair_trade(s['pair'], s['sig'], s['price_a'], s['price_b'])
         report_body += f"📈 <b>{s['pair']}</b>\nZ-Score: <code>{s['z']}</code>\nAction: {s['sig']}\nStatus: {status}\n" + ("-"*10) + "\n"
     
     if not report_body:

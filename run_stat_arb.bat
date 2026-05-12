@@ -2,6 +2,10 @@
 :: 1. Force the directory to ensure config.py and other modules are found
 cd /d "C:\AlgoTrading\algo_backtester"
 
+echo [%date% %time%] PC Woke Up. Waiting 30 seconds for Docker and Wi-Fi to reconnect...
+:: Windows 'timeout' command often breaks in background tasks. 'ping' is a bulletproof delay.
+ping 127.0.0.1 -n 30 > nul
+
 echo [%date% %time%] Waking up to scan for Statistical Arbitrage Pairs... > stat_arb_debug.txt
 
 :: --- SENIOR QUANT FIX: Route execution through Docker to access statsmodels and other institutional libraries ---

@@ -74,9 +74,10 @@ STRATEGY_MAP = {
 }
 
 class PortfolioRiskManager:
-    def __init__(self, max_drawdown_pct: float = 0.10, max_gross_exposure: float = 1.0):
+    def __init__(self, max_drawdown_pct: float = 0.10, max_gross_exposure: float = 1.0, max_position_loss_pct: float = 0.10):
         self.max_drawdown_pct = max_drawdown_pct      
         self.max_gross_exposure = max_gross_exposure  
+        self.max_position_loss_pct = max_position_loss_pct  # <-- NEW: Hard stop-loss per individual position (10%)
         self.peak_equity = 0.0
 
     def check_killswitch(self, current_equity: float) -> bool:
@@ -96,6 +97,24 @@ class PortfolioRiskManager:
             logger.warning(f"RISK REJECTION: Projected exposure {projected_exposure:.2%} exceeds limit of {self.max_gross_exposure:.2%}")
             return False
         return True
+
+    def enforce_position_stops(self, positions, trade_client) -> List[str]:
+        """NEW: Checks all active positions and liquidates any that breach the hard stop-loss."""
+        liquidated_symbols = []
+        for p in positions:
+            pl_pct = float(p.unrealized_plpc)
+            if pl_pct < -self.max_position_loss_pct:
+                logger.warning(f"🚨 POSITION STOP-LOSS: {p.symbol} is down {pl_pct:.2%}. Liquidating!")
+                if trade_client:
+                    try:
+                        trade_client.close_position(p.symbol)
+                        liquidated_symbols.append(p.symbol)
+                        if notifier: 
+                            notifier.send_message(f"🚨 <b>STOP LOSS TRIGGERED</b>\nLiquidated <b>{p.symbol}</b> at {pl_pct:.2%} loss to protect capital.")
+                    except Exception as e:
+                        logger.error(f"Failed to stop-loss {p.symbol}: {e}")
+        return liquidated_symbols
+
 
 
 class LiveTrader:
@@ -378,6 +397,12 @@ class LiveTrader:
             
         logger.info(f"Account Equity: ${total_equity:,.2f} | Buying Power: ${buying_power:,.2f}")
         
+        # --- NEW: Check individual position stop-losses before calculating total exposure ---
+        liquidated_symbols = self.risk_manager.enforce_position_stops(positions, self.trade_client)
+        if self.trade_client and liquidated_symbols:
+            # Refresh positions if we just closed some, so exposure calculations are accurate
+            positions = self.trade_client.get_all_positions()
+
         if self.trade_client:
             current_exposure = sum(abs(float(p.market_value)) for p in positions)
         else:
@@ -414,6 +439,11 @@ class LiveTrader:
             ticker = config['ticker']
             strategy = config['strategy']
             
+            # --- NEW: Skip trading this stock today if it just hit the stop-loss ---
+            if ticker in liquidated_symbols:
+                logger.warning(f"[{ticker}] Skipping today because it was just liquidated by the Stop-Loss guard.")
+                continue
+
             mean_reversion_strats = ['Bollinger Bands', 'RSI', 'Kalman Mean Reversion']
             if current_regime == "HIGH_VOLATILITY" and strategy.name in mean_reversion_strats:
                 continue

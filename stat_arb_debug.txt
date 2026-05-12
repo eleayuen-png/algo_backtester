@@ -1,59 +1,12 @@
-[08/05/2026 ¶g¤­  3:50:01.47] Waking up to scan for Statistical Arbitrage Pairs... 
+[12/05/2026 ¶g¤G 16:07:35.01] Waking up to scan for Statistical Arbitrage Pairs... 
  Container quant_postgres Running 
- Container algo_backtester-quant_dashboard-run-02b91b3d33b5 Creating 
- Container algo_backtester-quant_dashboard-run-02b91b3d33b5 Created 
-Fetching 252 days of data for 17 assets...
-Failed to create TzCache, reason: Error creating TzCache folder: '/root/.cache/py-yfinance' reason: [Errno 17] File exists: '/root/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
-Failed to create TzCache, reason: Error creating TzCache folder: '/root/.cache/py-yfinance' reason: [Errno 17] File exists: '/root/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
-Failed to create TzCache, reason: Error creating TzCache folder: '/root/.cache/py-yfinance' reason: [Errno 17] File exists: '/root/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
-Failed to create TzCache, reason: Error creating TzCache folder: '/root/.cache/py-yfinance' reason: [Errno 17] File exists: '/root/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
-Failed to create TzCache, reason: Error creating TzCache folder: '/root/.cache/py-yfinance' reason: [Errno 17] File exists: '/root/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
-Failed to create TzCache, reason: Error creating TzCache folder: '/root/.cache/py-yfinance' reason: [Errno 17] File exists: '/root/.cache/py-yfinance'. TzCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Failed to get ticker 'INTC' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'WFC' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'MSFT' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'GOOGL' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'LOW' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'PEP' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'JPM' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'BAC' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'C' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'NVDA' reason: Expecting value: line 1 column 1 (char 0)
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Failed to get ticker 'AMD' reason: Expecting value: line 1 column 1 (char 0)
-Connection pool is full, discarding connection: query2.finance.yahoo.com. Connection pool size: 10
-Failed to get ticker 'XOM' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'KO' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'HD' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'COP' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
-Failed to get ticker 'CVX' reason: Expecting value: line 1 column 1 (char 0)
-
-17 Failed downloads:
-['INTC', 'WFC', 'LOW', 'GOOGL', 'MSFT', 'BAC', 'JPM', 'PEP', 'C', 'NVDA', 'AMD', 'XOM', 'KO', 'COP', 'AAPL', 'CVX', 'HD']: Exception('%ticker%: No timezone found, symbol may be delisted')
-Traceback (most recent call last):
-  File "/app/module_4_neutral/stat_arb_pipeline.py", line 185, in <module>
-    returns_data = bot.fetch_data()
-  File "/app/module_4_neutral/stat_arb_pipeline.py", line 64, in fetch_data
-    data = data.dropna(axis=1).pct_change().dropna()
-  File "/usr/local/lib/python3.10/site-packages/pandas/core/generic.py", line 11712, in pct_change
-    mask = mask[np.argmax(~mask) :]
-  File "/usr/local/lib/python3.10/site-packages/numpy/core/fromnumeric.py", line 1229, in argmax
-    return _wrapfunc(a, 'argmax', axis=axis, out=out, **kwds)
-  File "/usr/local/lib/python3.10/site-packages/numpy/core/fromnumeric.py", line 59, in _wrapfunc
-    return bound(*args, **kwds)
-ValueError: attempt to get argmax of an empty sequence
-
-[08/05/2026 ¶g¤­  3:50:14.04] Scan Complete. 
+ Container algo_backtester-quant_dashboard-run-43ffd109994d Creating 
+ Container algo_backtester-quant_dashboard-run-43ffd109994d Created 
+Fetching data for 30 assets via Alpaca...
+Testing 30 assets for cointegration...
+ðŸš€ Executing Trade: ADBE (buy, 4 shares) & QCOM (sell, 4 shares)
+ðŸš€ Executing Trade: MSFT (buy, 2 shares) & QCOM (sell, 4 shares)
+ðŸš€ Executing Trade: LRCX (buy, 3 shares) & MU (sell, 1 shares)
+ðŸš€ Executing Trade: GLW (buy, 4 shares) & QCOM (sell, 4 shares)
+ðŸš€ Executing Trade: HPQ (buy, 46 shares) & MU (sell, 1 shares)
+[12/05/2026 ¶g¤G 16:07:54.19] Scan Complete. 

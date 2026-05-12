@@ -133,3 +133,6 @@ VERBOSE_LOGGING = True
 
 # Store trade history for post-analysis
 STORE_TRADE_HISTORY = True
+
+DB_USER = "quant_admin"
+DB_PASS = "super_secure_password"

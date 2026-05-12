@@ -37,6 +37,8 @@ services:
       - "8501:8501"
     depends_on:
       - quant_postgres
+    volumes:
+      - .:/app
     command: streamlit run dashboard/app.py
   
   crypto-arb-bot:
